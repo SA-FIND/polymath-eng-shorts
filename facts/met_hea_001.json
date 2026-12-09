@@ -1,0 +1,65 @@
+{
+  "id": "met_hea_001",
+  "domain": "Physical Metallurgy / Refractory MPEAs",
+  "calc_type": "pugh_elasticity",
+  "title": "Why Strong Refractory HEAs Snap: Pugh Ratio & Yield Strength",
+  "hook_question": "Why does a 1,058 MPa refractory high-entropy alloy fracture almost immediately at room temperature?",
+  "inputs": {
+    "pugh_threshold_b_over_g": {
+      "value": 1.75,
+      "unit": "dimensionless",
+      "label": "Pugh critical B/G boundary"
+    },
+    "elastic_benchmarks": [
+      {
+        "name": "Cr (BCC)",
+        "C11": { "value": 339.8, "unit": "GPa" },
+        "C12": { "value": 58.6, "unit": "GPa" },
+        "C44": { "value": 99.0, "unit": "GPa" }
+      },
+      {
+        "name": "W (BCC)",
+        "C11": { "value": 532.55, "unit": "GPa" },
+        "C12": { "value": 204.95, "unit": "GPa" },
+        "C44": { "value": 163.13, "unit": "GPa" }
+      },
+      {
+        "name": "Nb (BCC)",
+        "C11": { "value": 252.7, "unit": "GPa" },
+        "C12": { "value": 133.2, "unit": "GPa" },
+        "C44": { "value": 30.97, "unit": "GPa" }
+      }
+    ],
+    "experimental_alloys": [
+      {
+        "name": "Nb25Mo25Ta25W25",
+        "yield_strength": { "value": 1058, "unit": "MPa" },
+        "temperature": { "value": 296, "unit": "K" },
+        "plastic_strain_pct": { "value": 2.0, "unit": "%" }
+      },
+      {
+        "name": "V20Nb20Mo20Ta20W20",
+        "yield_strength": { "value": 1246, "unit": "MPa" },
+        "temperature": { "value": 296, "unit": "K" },
+        "plastic_strain_pct": { "value": 1.5, "unit": "%" }
+      },
+      {
+        "name": "TaNbHfZrTi",
+        "yield_strength": { "value": 929, "unit": "MPa" },
+        "temperature": { "value": 296, "unit": "K" },
+        "plastic_strain_pct": { "value": 50.0, "unit": "%" }
+      }
+    ]
+  },
+  "boundary_conditions": [
+    "Pugh B/G = 1.75 is an empirical isotropic heuristic for polycrystalline cubic metals, not a fracture toughness guarantee.",
+    "Room-temperature compression tests at 296 K on as-cast BCC alloys can overstate tensile ductility; W has B/G above 1.75 yet cleaves due to high Peierls stress and grain-boundary weakness.",
+    "Group-V additions (Nb, Ta, Ti, Zr, Hf) lower shear modulus G relative to bulk modulus B, trading peak yield strength for >50% compressive plasticity."
+  ],
+  "trade_off": "NbMoTaW reaches 1,058 MPa at 296 K (and VNbMoTaW hits 1,246 MPa) but fails around 1.5-2.0% strain, whereas Group-IV/V TaNbHfZrTi trades 129 MPa of yield strength (929 MPa) for >=50% compressive strain.",
+  "takeaway": "Screen refractory MPEAs by combining Pugh B/G (>1.75) and positive Cauchy pressure (C12 - C44) with Peierls-barrier checks rather than optimizing yield strength alone.",
+  "source": {
+    "citation": "Pugh (1954), Phil. Mag. 45(367):823-843; Senkov et al. (2011), Intermetallics 19(5):698-706 & J. Alloys Compd. 509(20):6043-6048",
+    "locator": "DOI: 10.1080/14786440808520496; 10.1016/j.intermet.2011.01.004; 10.1016/j.jallcom.2011.02.171"
+  }
+}

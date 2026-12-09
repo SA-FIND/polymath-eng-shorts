@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Pipeline outputs & media artifacts
+output/
+*.mp4
+*.mp3
+*.wav
+*.srt
+*.png
+!assets/*.png
+
+# Secrets & OAuth tokens
+client_secrets.json
+token.json
+.env
+*.pem
+*.key
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polymath-eng-shorts"
+version = "0.1.0"
+description = "Source-verified engineering shorts pipeline: deterministic math, grounded Ollama script generation, Matplotlib/Manim rendering, edge-tts captions, and gated YouTube publishing."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "requests>=2.31",
+    "edge-tts>=6.1",
+    "google-api-python-client>=2.120",
+    "google-auth-oauthlib>=1.2",
+]
+
+[project.optional-dependencies]
+manim = ["manim>=0.18"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

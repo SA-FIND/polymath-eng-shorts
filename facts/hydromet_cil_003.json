@@ -1,0 +1,32 @@
+{
+  "id": "hydromet_cil_003",
+  "domain": "Extractive Metallurgy / Gold CIL Adsorption",
+  "calc_type": "cil_carbon_loading",
+  "title": "Gold CIL Carbon Loading: Kinetics vs. Preg-Robbing Trade-Off",
+  "hook_question": "Why does a Gold CIL circuit balance slurry residence at 24-48 hours while keeping activated carbon at 10-30 g/L?",
+  "inputs": {
+    "slurry_total_residence_min": { "value": 24.0, "unit": "h" },
+    "slurry_total_residence_max": { "value": 48.0, "unit": "h" },
+    "stage_count_min": { "value": 4, "unit": "stages" },
+    "stage_count_max": { "value": 8, "unit": "stages" },
+    "stage_residence_min": { "value": 0.5, "unit": "h" },
+    "stage_residence_max": { "value": 2.0, "unit": "h" },
+    "carbon_conc_min": { "value": 10.0, "unit": "g/L" },
+    "carbon_conc_max": { "value": 30.0, "unit": "g/L" },
+    "loaded_carbon_min": { "value": 2000.0, "unit": "g/t" },
+    "loaded_carbon_max": { "value": 8000.0, "unit": "g/t" },
+    "nominal_carbon_conc": { "value": 20.0, "unit": "g/L" },
+    "nominal_carbon_loading": { "value": 4000.0, "unit": "g/t" }
+  },
+  "boundary_conditions": [
+    "Commercial CIL/CIP circuits typically run 4 to 8 agitated stages with 24 to 48 hours total slurry residence and 0.5 to 2.0 hours per stage.",
+    "Aurocyanide [Au(CN)2]- uptake is governed sequentially by external film diffusion and intraparticle pore/surface diffusion on heterogeneous carbon sites (Freundlich isotherm).",
+    "Raising carbon concentration above 30 g/L increases pulp viscosity and mechanical carbon attrition (fine gold-loaded carbon loss to tailings)."
+  ],
+  "trade_off": "Higher carbon inventory (10-30 g/L) accelerates film-diffusion scavenging to suppress preg-robbing in carbonaceous ores, but excessive carbon loading or concentration increases attrition fines, lock-up inventory, and elution frequency.",
+  "takeaway": "Size CIL stages for leach completion (24-48 h) while tuning carbon concentration (10-30 g/L) and counter-current transfer to outpace preg-robbing without excessive attrition.",
+  "source": {
+    "citation": "Marsden & House (2006), The Chemistry of Gold Extraction (2nd ed.), Society for Mining, Metallurgy, and Exploration (SME)",
+    "locator": "ISBN-13: 978-0873352406"
+  }
+}

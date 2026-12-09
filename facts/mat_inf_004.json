@@ -1,0 +1,64 @@
+{
+  "id": "mat_inf_004",
+  "domain": "Materials Informatics / Universal MLIPs",
+  "calc_type": "mlip_elastic_softening",
+  "title": "Why Universal MLIPs Soften Refractory Shear Constants",
+  "hook_question": "Universal ML potentials predict BCC lattice parameters within 1.7%, so why do their shear constants C44 collapse by up to 50x?",
+  "inputs": {
+    "elements": [
+      {
+        "element": "W",
+        "C44_ref": { "value": 163.13, "unit": "GPa" },
+        "chgnet_C44": { "value": 48.7, "unit": "GPa" },
+        "mace_C44": { "value": 75.8, "unit": "GPa" },
+        "sevennet_C44": { "value": 20.4, "unit": "GPa" }
+      },
+      {
+        "element": "Mo",
+        "C44_ref": { "value": 125.03, "unit": "GPa" },
+        "chgnet_C44": { "value": 40.9, "unit": "GPa" },
+        "mace_C44": { "value": 37.6, "unit": "GPa" },
+        "sevennet_C44": { "value": 2.5, "unit": "GPa" }
+      },
+      {
+        "element": "Ta",
+        "C44_ref": { "value": 87.36, "unit": "GPa" },
+        "chgnet_C44": { "value": 26.2, "unit": "GPa" },
+        "mace_C44": { "value": 54.5, "unit": "GPa" },
+        "sevennet_C44": { "value": 4.7, "unit": "GPa" }
+      },
+      {
+        "element": "Nb",
+        "C44_ref": { "value": 30.97, "unit": "GPa" },
+        "chgnet_C44": { "value": 3.2, "unit": "GPa" },
+        "mace_C44": { "value": 27.6, "unit": "GPa" },
+        "sevennet_C44": { "value": -3.1, "unit": "GPa" }
+      },
+      {
+        "element": "V",
+        "C44_ref": { "value": 45.95, "unit": "GPa" },
+        "chgnet_C44": { "value": 52.6, "unit": "GPa" },
+        "mace_C44": { "value": -6.6, "unit": "GPa" },
+        "sevennet_C44": { "value": -1.7, "unit": "GPa" }
+      },
+      {
+        "element": "Cr",
+        "C44_ref": { "value": 99.0, "unit": "GPa" },
+        "chgnet_C44": { "value": -2.1, "unit": "GPa" },
+        "mace_C44": { "value": 35.8, "unit": "GPa" },
+        "sevennet_C44": { "value": 2.8, "unit": "GPa" }
+      }
+    ]
+  },
+  "boundary_conditions": [
+    "Benchmarked across 9 BCC refractory/3d metals (54 element-potential checks) using CHGNet, MACE-MP-0, and SevenNet-0 without fine-tuning.",
+    "Lattice constants stay within 1.7% of reference values, masking severe curvature errors in second-derivative shear elastic tensors.",
+    "Born mechanical stability requires C44 > 0; negative C44 values (e.g., MACE V at -6.6 GPa, SevenNet Nb at -3.1 GPa) indicate spurious lattice instability."
+  ],
+  "trade_off": "Foundation MLIPs deliver fast near-DFT equilibrium volumes and energies, but underpredict BCC shear moduli by 2.6x median (up to 50x in Mo) and produce 6/54 unstable configurations, making uncalibrated MLIP elastic constants unsafe for Peierls or Pugh screening.",
+  "takeaway": "Validate foundation MLIPs on second-derivative elastic constants and Born stability before feeding predicted moduli into alloy strength or ductility models.",
+  "source": {
+    "citation": "Ahedor (2026), MetaForge MLIP Elastic Benchmark (CHGNet / MACE-MP-0 / SevenNet-0 vs. Reference BCC Constants)",
+    "locator": "MetaForge/results/mlip_elements.csv (54 element-potential benchmarks)"
+  }
+}

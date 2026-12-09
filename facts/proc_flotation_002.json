@@ -1,0 +1,60 @@
+{
+  "id": "proc_flotation_002",
+  "domain": "Mineral Processing / Froth Flotation ML",
+  "calc_type": "flotation_leakage_benchmark",
+  "title": "Why R2 = 0.99 Flotation Soft Sensors Fail in the Plant",
+  "hook_question": "Why does a froth flotation soft sensor boasting R2 = 0.99 collapse below a trivial baseline on real future shifts?",
+  "inputs": {
+    "dataset_rows": { "value": 737453, "unit": "rows" },
+    "test_assays": { "value": 677, "unit": "assays" },
+    "benchmarks": [
+      {
+        "label": "Random 20s RF (+calendar)",
+        "target": "SiO2",
+        "r2": { "value": 0.990, "unit": "dimensionless" },
+        "regime": "leaked_split"
+      },
+      {
+        "label": "Leaky Lag XGB (y_t - y_t-1)",
+        "target": "SiO2",
+        "r2": { "value": 0.980, "unit": "dimensionless" },
+        "regime": "target_leakage"
+      },
+      {
+        "label": "Honest Ridge (past assays)",
+        "target": "SiO2",
+        "r2": { "value": 0.496, "unit": "dimensionless" },
+        "regime": "honest_time_ordered"
+      },
+      {
+        "label": "Persistence (lag1)",
+        "target": "SiO2",
+        "r2": { "value": 0.394, "unit": "dimensionless" },
+        "regime": "baseline"
+      },
+      {
+        "label": "Sensor-Only XGBoost",
+        "target": "SiO2",
+        "r2": { "value": -0.062, "unit": "dimensionless" },
+        "regime": "honest_time_ordered"
+      }
+    ],
+    "fe_benchmarks": {
+      "persistence_r2": { "value": 0.247, "unit": "dimensionless" },
+      "ridge_past_assays_r2": { "value": 0.402, "unit": "dimensionless" },
+      "sensor_only_xgb_r2": { "value": -0.125, "unit": "dimensionless" },
+      "leaky_lag_xgb_r2": { "value": 0.978, "unit": "dimensionless" }
+    }
+  },
+  "boundary_conditions": [
+    "Evaluated on 677 held-out hourly lab assays from a 737,453-row public iron ore SCADA dataset with linearly interpolated hours excluded.",
+    "Random 20-second splits leak adjacent timestamps across train and test, while lag-difference features y_t - y_t-1 encode the target directly.",
+    "Under strict time-ordered evaluation, plant sensors alone yield negative R2 (-0.125 Fe, -0.062 SiO2) without lagged lab assays."
+  ],
+  "trade_off": "Removing target leakage and interpolated hours drops apparent silica R2 from 0.980-0.990 down to 0.496 (Fe drops to 0.402), exposing that lagged assays drive forecast skill (+0.206 Fe, +0.168 SiO2 over persistence) while current plant sensors alone underperform persistence.",
+  "takeaway": "Audit flotation soft sensors with strict chronological splits, block-bootstrapped skill over persistence, and zero interpolated-hour or target-lag leakage.",
+  "source": {
+    "citation": "Magalhaes (2017) Kaggle Iron Ore Flotation Dataset; Ahedor (2026) Time-Ordered Leakage Audit; Wills & Finch (2015) Wills' Mineral Processing Technology (8th ed.)",
+    "locator": "DOI: 10.1016/C2010-0-65478-2"
+  }
+}
